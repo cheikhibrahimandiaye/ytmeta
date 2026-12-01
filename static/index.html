@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ytmeta — métadonnées YouTube</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ytmeta</h1>
+      <p class="sub">Métadonnées et transcripts de vidéos YouTube, plusieurs chaînes à la fois.</p>
+    </header>
+
+    <section class="card">
+      <label for="links">Liens des chaînes — un par ligne</label>
+      <textarea id="links" rows="7" spellcheck="false"
+        placeholder="https://www.youtube.com/@exemple 30&#10;@autrechaine 10&#10;https://www.youtube.com/channel/UCxxxxxxxx"></textarea>
+      <p class="hint">
+        Ajoute un nombre après le lien pour fixer le nombre de vidéos de cette
+        chaîne. Sans nombre, la valeur par défaut ci-dessous s'applique.
+      </p>
+
+      <div class="row">
+        <div class="field">
+          <label for="limit">Nombre de vidéos par défaut</label>
+          <input id="limit" type="number" value="10" min="1" max="5000">
+        </div>
+        <div class="field">
+          <label for="workers">Téléchargements simultanés</label>
+          <input id="workers" type="number" value="4" min="1" max="8">
+          <span class="hint">Au-delà de 8, YouTube limite les requêtes.</span>
+        </div>
+      </div>
+
+      <button id="start">Extraire</button>
+    </section>
+
+    <section id="progress" class="card hidden">
+      <div class="bar"><div id="fill"></div></div>
+      <p id="status">Préparation…</p>
+      <p id="current" class="hint"></p>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>Terminé</h2>
+      <p id="summary"></p>
+      <button id="download">Télécharger le JSON</button>
+
+      <details id="errbox" class="hidden">
+        <summary>Avertissements (<span id="errcount">0</span>)</summary>
+        <ul id="errors"></ul>
+      </details>
+
+      <h3>Aperçu</h3>
+      <div class="scroll">
+        <table id="preview">
+          <thead>
+            <tr>
+              <th>Chaîne</th><th>Titre</th><th>Date</th><th>Durée</th>
+              <th>Vues</th><th>Tags</th><th>Transcript</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
